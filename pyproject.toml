@@ -1,0 +1,20 @@
+[project]
+name = "rpa-analytics-dashboard"
+version = "1.0.0"
+description = "Escalates overdue support tickets automatically and shows the results on a dashboard"
+requires-python = ">=3.11"
+dependencies = ["flask>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+escalation = "escalation.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["escalation", "escalation.templates"]
+package-data = { escalation = ["schema.sql"], "escalation.templates" = ["*.html"] }
