@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="30">
+  <title>Ticket escalation</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 60rem; padding: 2rem 1rem; color: #1f2933; }
+    .cards { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 2rem; }
+    .card { flex: 1 1 12rem; border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem 1.25rem; }
+    .card strong { display: block; font-size: 2.25rem; line-height: 1.2; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid #d9e2ec; }
+    .failed { color: #b42318; }
+  </style>
+</head>
+<body>
+  <h1>Ticket escalation</h1>
+  <div class="cards">
+    <div class="card"><strong>{{ stats.open }}</strong>Open tickets</div>
+    <div class="card"><strong>{{ stats.overdue }}</strong>Open and overdue</div>
+    <div class="card"><strong>{{ stats.escalated_today }}</strong>Escalated today (UTC)</div>
+  </div>
+  <h2>Latest attempts</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Time (UTC)</th><th>Ticket</th><th>Method</th><th>Result</th></tr>
+    {% for row in log %}
+    <tr>
+      <td>{{ row.logged_at }}</td>
+      <td>{{ row.ticket_id }}: {{ row.title }}</td>
+      <td>{{ row.method }}</td>
+      <td {% if not row.succeeded %}class="failed"{% endif %}>{{ row.detail }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No attempts yet.</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</body>
+</html>
